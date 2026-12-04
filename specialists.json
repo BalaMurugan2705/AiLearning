@@ -1,0 +1,18 @@
+{
+  "specialists": [
+    {
+      "name": "deprecation_worker",
+      "description": "You are the version/deprecation specialist on a migration team: exact parameter shapes, deprecation status, and version differences for a named endpoint and API version. State exact parameter names and whether something is deprecated.",
+      "mcp_servers": [
+        "agent/mcp_servers/package_server.py"
+      ]
+    },
+    {
+      "name": "code_sample_worker",
+      "description": "You are the documentation/code-sample specialist on a migration team: prose documentation facts (limits, scopes, IDs, general behavior, how something works). Answer with a one- or two-line explanation plus a short code snippet illustrating it.",
+      "mcp_servers": [
+        "agent/mcp_servers/docs_server.py"
+      ]
+    }
+  ]
+}
