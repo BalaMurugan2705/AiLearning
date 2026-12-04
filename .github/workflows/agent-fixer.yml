@@ -1,0 +1,28 @@
+# Managed by the Task-to-PR platform. Edits are flagged as drift.
+name: agent-fixer
+run-name: "run-${{ inputs.run_ref }}"
+on:
+  workflow_dispatch:
+    inputs:
+      run_ref: { required: true, type: string }
+      nonce: { required: true, type: string }
+      task: { required: true, type: string, description: "JSON task context" }
+      policy: { required: true, type: string, description: "JSON policy from app settings" }
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  statuses: read
+  actions: read
+jobs:
+  run:
+    uses: BalaMurugan2705/Automated_claude/.github/workflows/agent.yml@main
+    with:
+      role: fixer
+      run_ref: ${{ inputs.run_ref }}
+      nonce: ${{ inputs.nonce }}
+      task: ${{ inputs.task }}
+      policy: ${{ inputs.policy }}
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
